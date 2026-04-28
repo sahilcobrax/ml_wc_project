@@ -156,22 +156,7 @@ def simulate_channel(n_clusters=6, mpc_range=(6, 12), seed=None):
 # ═══════════════════════════════════════════════════════════════════════
 
 def compute_pas_from_ctf(H, eoa_bins_deg, aoa_bins_deg):
-    """
-    FIX 1 — proper PAS from CTF matrix.
-
-    PAS(Ω) = c(Ω)^H R c(Ω) / (c(Ω)^H c(Ω))    (Eq. 9)
-    R = H^* H  (spatial covariance, M×M)
-
-    Parameters
-    ----------
-    H            : (Nf, M) complex CTF
-    eoa_bins_deg : 1-D array of EoA scan angles (degrees)
-    aoa_bins_deg : 1-D array of AoA scan angles (degrees)
-
-    Returns
-    -------
-    PAS : (len(eoa_bins), len(aoa_bins)) real power matrix
-    """
+    
     # Spatial covariance  R = H^H H  averaged over frequency
     # Paper: R = H* H where H ∈ C^{Nf×M} → R ∈ C^{M×M}
     R = (H.conj().T @ H) / NF           # (M, M)
@@ -828,10 +813,7 @@ def fig11_robustness_K(k_values, all_results, save_path):
 
 
 def fig_rrec_comparison(rrec_rms, rrec_pasct, save_path):
-    """
-    FIX 3 — R_rec bar + CDF comparison: MP-NN-RMS vs PASCT.
-    Matches Table II power-spectrum column.
-    """
+    
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 
     # Bar chart of mean ± std
